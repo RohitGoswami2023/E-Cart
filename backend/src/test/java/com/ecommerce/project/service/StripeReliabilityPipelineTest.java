@@ -1,5 +1,24 @@
 package com.ecommerce.project.service;
 
+/**
+ * Stripe Reliability & Webhook Idempotency Pipeline Test
+ *
+ * Why & Where it is used:
+ *   Verifies the Stripe payment verification pipeline: PaymentIntent creation,
+ *   webhook signature enforcement, duplicate webhook deduplication, and payment failure stock compensation.
+ *
+ * Imports & Key Dependencies:
+ *   - Services & Controllers: StripeService, StripeWebhookController.
+ *   - Repositories: ProductRepository, OrderRepository, PaymentRepository, UserRepository, AddressRepository.
+ *   - Benchmark: BenchmarkReport.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=StripeReliabilityPipelineTest"`.
+ *
+ * Project Impact:
+ *   Confirms reliable asynchronous settlement and prevents duplicate fulfillment during webhook retries.
+ */
+
 import com.ecommerce.project.benchmark.BenchmarkReport;
 import com.ecommerce.project.controller.StripeWebhookController;
 import com.ecommerce.project.model.*;

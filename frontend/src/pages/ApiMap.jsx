@@ -1,3 +1,21 @@
+/**
+ * Interactive API Endpoints Map Page Component
+ *
+ * Why & Where it is used:
+ *   Displays a searchable/filterable matrix of all backend REST endpoints, HTTP methods,
+ *   required authentication statuses, and RBAC permission boundaries.
+ *
+ * Imports & Key Dependencies:
+ *   - React: useState.
+ *   - Icons: Lucide React.
+ *
+ * Exports & Consumers:
+ *   - Available as a detailed architectural reference page.
+ *
+ * Project Impact:
+ *   Documents role segregation across Public, User, Seller, and Admin endpoints at a glance.
+ */
+
 import { useState } from 'react';
 import { Api, Shield, Lock } from 'lucide-react';
 

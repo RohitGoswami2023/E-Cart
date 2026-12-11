@@ -1,4 +1,22 @@
-// Single place to connect the backend later. Set VITE_API_URL (e.g. http://localhost:8080).
+/**
+ * Frontend REST & Benchmark API Client
+ *
+ * Why & Where it is used:
+ *   Centralizes HTTP requests to the Spring Boot backend (proxied via Vite in local dev or configured via VITE_API_URL)
+ *   and normalizes the JSON output produced by `benchmark-report.json`.
+ *
+ * Imports & Key Dependencies:
+ *   - Native Fetch API with `credentials: 'include'` for JWT cookie transmission.
+ *
+ * Exports & Consumers:
+ *   - health(), report(), getJson(), BASE.
+ *   - Imported by App.jsx to monitor backend liveness and render microbenchmark metrics.
+ *
+ * Project Impact:
+ *   Ensures resilient backend integration and gracefully normalizes varying benchmark JSON payload shapes.
+ */
+
+// Set VITE_API_URL (e.g. http://localhost:8080) when deployed separately from Vite proxy.
 export const BASE = import.meta.env.VITE_API_URL || '';
 export const getJson = (p) => fetch(BASE + p, { credentials: 'include' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
 export const health = () => getJson('/api/public/health');

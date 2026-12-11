@@ -1,3 +1,21 @@
+/**
+ * Test Coverage & System Health Page Component
+ *
+ * Why & Where it is used:
+ *   Queries live backend health probes (`/api/public/health`) alongside benchmark execution timestamps
+ *   to verify environment readiness and automated test status.
+ *
+ * Imports & Key Dependencies:
+ *   - React: useState, useEffect.
+ *   - Icons: Lucide React.
+ *
+ * Exports & Consumers:
+ *   - Health & coverage status page view.
+ *
+ * Project Impact:
+ *   Gives developers instant visibility into test freshness and API health connectivity.
+ */
+
 import { useState, useEffect } from 'react';
 import { Activity, CheckCircle, Clock, AlertCircle } from 'lucide-react';
 

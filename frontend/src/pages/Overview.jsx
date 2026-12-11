@@ -1,3 +1,20 @@
+/**
+ * Architecture Overview Page Component
+ *
+ * Why & Where it is used:
+ *   Presents high-level architecture cards (Spring Boot 4.0.1, PostgreSQL, Upstash Redis, Stripe, Zero Oversell Invariant)
+ *   and visual breakdowns of database schema relationships.
+ *
+ * Imports & Key Dependencies:
+ *   - Icons: Lucide React (Cpu, Database, Lock, CreditCard, Activity).
+ *
+ * Exports & Consumers:
+ *   - App.jsx or routing views for architectural documentation navigation.
+ *
+ * Project Impact:
+ *   Provides technical interviewers and auditors with an executive architectural summary.
+ */
+
 import { Cpu, Database, Lock, CreditCard, Activity } from 'lucide-react';
 
 export default function Overview() {

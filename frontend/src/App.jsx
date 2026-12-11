@@ -1,3 +1,23 @@
+/**
+ * Main Application Technical Dashboard Component
+ *
+ * Why & Where it is used:
+ *   Top-level React view displaying the E-Cart concurrency engineering showcase:
+ *   flash-sale benchmark proofs, interactive race condition & saga walkthroughs, live Stripe Workbench traces,
+ *   throughput comparisons, Redis gate architecture, API surface table, documentation links, and known limitations.
+ *
+ * Imports & Key Dependencies:
+ *   - React: useEffect, useState.
+ *   - Components: RaceDemo, Saga.
+ *   - Data & API: evidence.js constants, health & report fetchers from api.js.
+ *
+ * Exports & Consumers:
+ *   - Mounted by main.jsx into `#root`.
+ *
+ * Project Impact:
+ *   Provides reviewers with an interactive, live-verified engineering portfolio showcasing zero-overselling invariants.
+ */
+
 import { useEffect, useState } from 'react';
 import RaceDemo from './components/RaceDemo';
 import Saga from './components/Saga';

@@ -1,5 +1,22 @@
 package com.ecommerce.project.config;
 
+/**
+ * OpenAPI / Swagger Documentation Configuration
+ *
+ * Why & Where it is used:
+ *   Configures the OpenAPI v3 specification generator and Swagger UI interface (`/swagger-ui/index.html`),
+ *   including JWT Bearer authentication headers in the Swagger interactive test console.
+ *
+ * Imports & Key Dependencies:
+ *   - Springdoc / Swagger OpenAPI models: OpenAPI, Info, Contact, SecurityScheme, SecurityRequirement.
+ *
+ * Exports & Consumers:
+ *   - Serves API interactive testing documentation on `/swagger-ui/index.html` and raw JSON on `/v3/api-docs`.
+ *
+ * Project Impact:
+ *   Enables developers and technical reviewers to test every secured endpoint directly from the browser.
+ */
+
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.ExternalDocumentation;
 import io.swagger.v3.oas.models.OpenAPI;

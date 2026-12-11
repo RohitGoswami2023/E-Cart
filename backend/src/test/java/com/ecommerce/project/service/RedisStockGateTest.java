@@ -1,5 +1,23 @@
 package com.ecommerce.project.service;
 
+/**
+ * Redis Stock Gate Fast-Fail & Rollback Integration Test
+ *
+ * Why & Where it is used:
+ *   Validates Upstash Redis atomic stock operations (`DECRBY`, `INCRBY`, and priming),
+ *   verifying that excess reservations fail immediately in RAM and roll back cleanly.
+ *
+ * Imports & Key Dependencies:
+ *   - Service: RedisStockGateService.
+ *   - Benchmark: BenchmarkReport.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=RedisStockGateTest"`.
+ *
+ * Project Impact:
+ *   Verifies that the fast-fail shield stops oversell bursts before they consume database connections.
+ */
+
 import com.ecommerce.project.benchmark.BenchmarkReport;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

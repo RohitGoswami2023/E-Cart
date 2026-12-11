@@ -1,4 +1,25 @@
 package com.ecommerce.project.concurrency;
+
+/**
+ * Big Billion Days (BBD) Large-Scale Flash Sale Simulation Test
+ *
+ * Why & Where it is used:
+ *   Simulates an extreme production traffic spike: 2,000 real user accounts concurrently competing
+ *   across 64 threads for 1,000 hot units while injecting downstream Stripe payment failures.
+ *
+ * Imports & Key Dependencies:
+ *   - Services: OrderService, FakeStripeService (via FakeStripeTestConfig).
+ *   - Repositories: ProductRepository, UserRepository, OrderRepository, PaymentRepository.
+ *   - Concurrency: ExecutorService, CountDownLatch, AtomicInteger.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=BbdFlashSaleSimulationTest"`.
+ *   - Directly backs the metrics displayed in `docs/flash-sale-and-saga-benchmark.md` and `evidence.js`.
+ *
+ * Project Impact:
+ *   Demonstrates end-to-end zero overselling and accurate distributed saga compensation under full load.
+ */
+
 import com.ecommerce.project.model.*;
 import com.ecommerce.project.repositories.*;
 import com.ecommerce.project.service.OrderService;

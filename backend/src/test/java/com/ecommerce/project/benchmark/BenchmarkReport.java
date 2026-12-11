@@ -1,5 +1,23 @@
 package com.ecommerce.project.benchmark;
 
+/**
+ * Thread-Safe In-Memory Benchmark Metrics Registry
+ *
+ * Why & Where it is used:
+ *   Collects empirical execution metrics (ops/sec, pass/fail, latency, stock counts) concurrently
+ *   across JUnit integration tests so listeners and writers can publish live evidence to the UI dashboard.
+ *
+ * Imports & Key Dependencies:
+ *   - Java Concurrent: ConcurrentHashMap.
+ *
+ * Exports & Consumers:
+ *   - Recorded into by: SagaCompensatingActionTest, FlashSaleConcurrencyTest, DbOnlyMicrobenchmarkTest, SecurityTests.
+ *   - Read by: BenchmarkReportListener, BenchmarkReportWriterTest.
+ *
+ * Project Impact:
+ *   Provides a thread-safe bridge between Java test execution and the frontend live benchmark telemetry files.
+ */
+
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

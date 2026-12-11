@@ -1,5 +1,26 @@
 package com.ecommerce.project.exceptions;
 
+/**
+ * Global REST Controller Exception Handler
+ *
+ * Why & Where it is used:
+ *   Centralized `@RestControllerAdvice` intercepting exceptions thrown anywhere within the controller or service layer:
+ *   validations, entity lookups, security access denials, Stripe API exceptions, and unexpected server errors.
+ *
+ * Imports & Key Dependencies:
+ *   - Payloads: APIResponse.
+ *   - Stripe SDK: StripeException.
+ *   - Spring Security: AccessDeniedException, AuthenticationException.
+ *   - SLF4J: Structured logging without stack trace exposure to API clients.
+ *
+ * Exports & Consumers:
+ *   - Intercepts uncaught exceptions from all `@RestController` endpoints across the application.
+ *
+ * Project Impact:
+ *   Guarantees that sensitive internal database traces or stack details are never leaked to external callers,
+ *   converting server exceptions into sanitized, standardized JSON error envelopes.
+ */
+
 import com.ecommerce.project.payload.APIResponse;
 import com.stripe.exception.StripeException;
 import org.slf4j.Logger;

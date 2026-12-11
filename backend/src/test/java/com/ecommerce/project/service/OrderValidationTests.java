@@ -1,5 +1,26 @@
 package com.ecommerce.project.service;
 
+/**
+ * Order Security & Tampering Validation Integration Tests
+ *
+ * Why & Where it is used:
+ *   Verifies client tampering defenses during order finalization:
+ *   1) Rejecting forged `pgStatus=succeeded` with fake PaymentIntent IDs.
+ *   2) Rejecting payment intents whose paid amount does not match cart totals.
+ *   3) Rejecting payment intents processed in mismatched currencies.
+ *
+ * Imports & Key Dependencies:
+ *   - Services: OrderService, StripeService.
+ *   - Repositories: ProductRepository, CartRepository, CartItemRepository, UserRepository, AddressRepository.
+ *   - Benchmark: BenchmarkReport.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=OrderValidationTests"`.
+ *
+ * Project Impact:
+ *   Proves that attackers cannot manipulate payment metadata or client payloads to obtain free merchandise.
+ */
+
 import com.ecommerce.project.benchmark.BenchmarkReport;
 import com.ecommerce.project.exceptions.APIException;
 import com.ecommerce.project.model.*;

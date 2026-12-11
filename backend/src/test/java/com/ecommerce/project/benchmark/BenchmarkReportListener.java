@@ -1,5 +1,23 @@
 package com.ecommerce.project.benchmark;
 
+/**
+ * JUnit Platform Execution Listener for Benchmark Reporting
+ *
+ * Why & Where it is used:
+ *   Hooks into the JUnit 5 test lifecycle via META-INF/services to automatically export
+ *   test run status, total execution duration, and BenchmarkReport metrics into `benchmark-report.json`.
+ *
+ * Imports & Key Dependencies:
+ *   - JUnit Platform Launcher: TestExecutionListener, TestPlan, TestIdentifier.
+ *   - Jackson: ObjectMapper.
+ *
+ * Exports & Consumers:
+ *   - Writes `frontend/public/benchmark-report.json` consumed by `frontend/src/api.js` and `Benchmarks.jsx`.
+ *
+ * Project Impact:
+ *   Automatically keeps the React frontend dashboard synchronized with the latest real Maven test runs.
+ */
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.junit.platform.engine.TestExecutionResult;

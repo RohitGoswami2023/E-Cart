@@ -1,5 +1,23 @@
 package com.ecommerce.project.util;
 
+/**
+ * Large Dataset Verification Runner
+ *
+ * Why & Where it is used:
+ *   A CommandLineRunner executed when `--verify-import` CLI argument is supplied.
+ *   Compares PostgreSQL row counts against source CSV file line counts to verify data fidelity.
+ *
+ * Imports & Key Dependencies:
+ *   - Spring JDBC: JdbcTemplate.
+ *   - SLF4J: Logger.
+ *
+ * Exports & Consumers:
+ *   - Executed via Spring Boot startup argument flags.
+ *
+ * Project Impact:
+ *   Guarantees that 100% of synthetic test data was cleanly imported without truncated batches.
+ */
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;

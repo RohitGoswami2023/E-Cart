@@ -1,5 +1,22 @@
 package com.ecommerce.project.security.response;
 
+/**
+ * Authenticated User Profile Response Payload
+ *
+ * Why & Where it is used:
+ *   Returned after successful sign-in or via `/api/auth/user` introspection, delivering non-sensitive
+ *   identity metadata (user ID, username, email, granted role names) to frontend clients.
+ *
+ * Imports & Key Dependencies:
+ *   - Java Util: List.
+ *
+ * Exports & Consumers:
+ *   - AuthController, AuthServiceImpl, AuthenticationResult.
+ *
+ * Project Impact:
+ *   Enables client UI applications to tailor views by user role while keeping credential hashes private.
+ */
+
 import java.util.List;
 
 public class UserInfoResponse {

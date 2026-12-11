@@ -1,5 +1,22 @@
 package com.ecommerce.project.benchmark;
 
+/**
+ * Benchmark Report File Exporter Test
+ *
+ * Why & Where it is used:
+ *   Takes a snapshot from BenchmarkReport and writes formatted JSON metrics into both Maven target
+ *   and frontend public directories (`benchmark-report.json`).
+ *
+ * Imports & Key Dependencies:
+ *   - BenchmarkReport, ObjectMapper.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=BenchmarkReportWriterTest"`.
+ *
+ * Project Impact:
+ *   Ensures deterministic metric serialization for portfolio visualization.
+ */
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,5 +1,26 @@
 package com.ecommerce.project.service;
 
+/**
+ * Deterministic Fake StripeService Implementation (Test Double)
+ *
+ * Why & Where it is used:
+ *   Replaces real Stripe API calls during automated test suites, allowing deterministic simulation
+ *   of payment successes, card declines, amount/currency mismatches, and refund compensation invocations.
+ *
+ * Imports & Key Dependencies:
+ *   - Stripe Java SDK: PaymentIntent, StripeException.
+ *   - Service Contract: Implements StripeService.
+ *   - Java Concurrent: ConcurrentHashMap for thread-safe in-memory intent and refund ledgers.
+ *
+ * Exports & Consumers:
+ *   - Activated via FakeStripeTestConfig (`@Primary`).
+ *   - Used by: SagaCompensatingActionTest, BbdFlashSaleSimulationTest.
+ *
+ * Project Impact:
+ *   Eliminates external network flakiness and rate limits from CI test pipelines while guaranteeing
+ *   exact verification of refund calls and payment verification flows.
+ */
+
 import com.ecommerce.project.payload.StripePaymentDto;
 import com.stripe.exception.StripeException;
 import com.stripe.model.PaymentIntent;

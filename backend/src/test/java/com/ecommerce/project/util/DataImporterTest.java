@@ -1,5 +1,23 @@
 package com.ecommerce.project.util;
 
+/**
+ * Large Dataset Importer Integration Test
+ *
+ * Why & Where it is used:
+ *   Validates batch CSV parsing and JDBC bulk insertion inside {@link DataImporter}
+ *   using a dedicated staging table (`import_test_staging`) so production tables remain untouched.
+ *
+ * Imports & Key Dependencies:
+ *   - JUnit 5: @TestMethodOrder, MethodOrderer.OrderAnnotation.
+ *   - Spring JDBC: JdbcTemplate.
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=DataImporterTest"`.
+ *
+ * Project Impact:
+ *   Ensures the bulk synthetic data ingestion pipeline safely imports million-row benchmark fixtures.
+ */
+
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

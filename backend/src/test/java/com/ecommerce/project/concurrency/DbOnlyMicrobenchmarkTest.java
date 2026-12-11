@@ -1,5 +1,25 @@
 package com.ecommerce.project.concurrency;
 
+/**
+ * Database-Only Concurrency Microbenchmark Test
+ *
+ * Why & Where it is used:
+ *   Isolates PostgreSQL + JPA/JDBC throughput without HTTP, Redis, or Stripe overhead.
+ *   Directly compares atomic conditional UPDATE (`quantity = quantity - 1 WHERE quantity >= 1`)
+ *   against pessimistic locking (`SELECT ... FOR UPDATE`) on a single contended product row.
+ *
+ * Imports & Key Dependencies:
+ *   - Data & Transaction: JdbcTemplate, ProductRepository, PlatformTransactionManager, HikariDataSource.
+ *   - Benchmark: BenchmarkReport (publishes measured ops/s, p50, p95 latencies).
+ *
+ * Exports & Consumers:
+ *   - Executed via `mvnw test "-Dtest=DbOnlyMicrobenchmarkTest"`.
+ *   - Populates `DbOnlyAtomicDecrement` and `DbOnlyForUpdate` entries in the UI throughput table.
+ *
+ * Project Impact:
+ *   Replaces theoretical throughput estimates with empirical database measurements on PostgreSQL.
+ */
+
 import com.ecommerce.project.benchmark.BenchmarkReport;
 import com.ecommerce.project.model.Product;
 import com.ecommerce.project.repositories.ProductRepository;

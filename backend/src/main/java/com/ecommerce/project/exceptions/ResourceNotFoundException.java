@@ -1,5 +1,23 @@
 package com.ecommerce.project.exceptions;
 
+/**
+ * Resource Not Found Exception
+ *
+ * Why & Where it is used:
+ *   Thrown when an entity lookup fails by ID or unique key (e.g., Product, Category, Cart, Order, Address),
+ *   or when IDOR ownership verification deliberately hides another tenant's resource.
+ *
+ * Imports & Key Dependencies:
+ *   - Core Java: RuntimeException.
+ *
+ * Exports & Consumers:
+ *   - AddressServiceImpl, CartServiceImpl, CategoryServiceImpl, OrderServiceImpl, ProductServiceImpl.
+ *   - Handled globally by MyGlobalExceptionHandler (mapped to HTTP 404 Not Found).
+ *
+ * Project Impact:
+ *   Ensures clean HTTP 404 responses for missing records and eliminates IDOR information disclosure.
+ */
+
 public class ResourceNotFoundException extends RuntimeException {
     String resourceName;
     String field;

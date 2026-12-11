@@ -1,5 +1,25 @@
 package com.ecommerce.project.util;
 
+/**
+ * Large Dataset Importer Runner
+ *
+ * Why & Where it is used:
+ *   A CommandLineRunner executed when `--import-data` CLI argument is supplied.
+ *   Imports massive benchmark datasets (1,000,000+ users, 100,000 products, 2,000,000 orders)
+ *   from raw CSV files using JDBC batch operations.
+ *
+ * Imports & Key Dependencies:
+ *   - Spring JDBC: JdbcTemplate, BatchPreparedStatementSetter.
+ *   - SLF4J: Logger.
+ *
+ * Exports & Consumers:
+ *   - Executed via Spring Boot application startup arguments.
+ *   - Tested by DataImporterTest.
+ *
+ * Project Impact:
+ *   Populates production-scale test datasets for high-concurrency benchmarks and query plan analysis.
+ */
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
